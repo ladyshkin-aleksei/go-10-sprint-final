@@ -31,11 +31,7 @@ cp -r dir2/* dir3/dir4/
 
 # записываем в task/dir1/summary.txt список файлов с расширением *.txt
 # находящихся в task, включая поддиректории
-> dir1/summary.txt
-
-echo "./dir2/list.txt" >> dir1/summary.txt
-echo "./dir3/dir4/list.txt" >> dir1/summary.txt
-echo "./dir1/summary.txt" >> dir1/summary.txt
+find . -type f -name "*.txt" > dir1/summary.txt
 
 # дописываем в task/dir1/summary.txt содержимое task/dir2/list.txt
 cat dir2/list.txt >> dir1/summary.txt
